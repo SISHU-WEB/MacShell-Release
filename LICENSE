@@ -1,0 +1,30 @@
+MacShell Binary Distribution Terms
+Copyright (c) 2026 SISHU-WEB. All rights reserved.
+
+1. License Grant (Compiled Binaries & Documentation Only)
+This public repository provides compiled Windows x64 binary releases and user
+documentation for MacShell as closed-source freeware. You are permitted to
+download, copy verbatim, and run the unmodified binary packages for personal
+or internal desktop use free of charge.
+
+2. Source Code & Restrictions
+The source code of MacShell is proprietary and is NOT included or licensed
+under this repository. You may not:
+- decompile, disassemble, or reverse engineer the compiled executable except to
+  the extent expressly permitted by applicable mandatory law;
+- modify, repackage, or redistribute altered binaries as official MacShell builds;
+- claim ownership of, remove, or alter copyright notices, signatures, or
+  third-party attribution files.
+
+3. Third-Party Components
+Third-party shader / optical documentation acknowledgements and their MIT
+license texts are preserved in THIRD_PARTY_NOTICES.md.
+
+4. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
