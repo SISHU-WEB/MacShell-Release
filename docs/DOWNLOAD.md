@@ -6,11 +6,11 @@
 
 ## 1. 选择下载文件
 
-进入 [SISHU-WEB/MacShell-Release 的 Releases 页面](https://github.com/SISHU-WEB/MacShell-Release/releases)（最新版本为 [v2.1.2](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.2)，历史归档含 [v2.1.1](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.1) / [v2.1.0](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.0)）。
+进入 [SISHU-WEB/MacShell-Release 的 Releases 页面](https://github.com/SISHU-WEB/MacShell-Release/releases)（最新版本为 [v2.1.3](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.3)，历史归档含 [v2.1.2](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.2) / [v2.1.1](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.1) / [v2.1.0](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.0)）。
 
 | 文件 | 用途 |
 | --- | --- |
-| `MacShell-v2.1.2-win-x64.zip`（或 `v2.1.1` / `v2.1.0` 对应 ZIP） | 含已签名程序、素材、通用 Dock 配置、公钥证书及文档，普通用户下载此项 |
+| `MacShell-v2.1.3-win-x64.zip`（或 `v2.1.2` / `v2.1.1` / `v2.1.0` 对应 ZIP） | 含已签名程序、素材、通用 Dock 配置、公钥证书及文档，普通用户下载此项 |
 | `SHA256SUMS.txt` | 校验 ZIP、公钥证书及解压后的程序 |
 | `MacShell.cer` | DER 格式的公开签名证书，供核对发布密钥 |
 
@@ -21,7 +21,7 @@
 在下载文件夹打开 PowerShell，先核对 ZIP 的 SHA-256 与发布页及 `SHA256SUMS.txt` 是否一致。
 
 ```powershell
-Get-FileHash .\MacShell-v2.1.2-win-x64.zip -Algorithm SHA256
+Get-FileHash .\MacShell-v2.1.3-win-x64.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -43,8 +43,9 @@ $sig.SignerCertificate | Format-List Subject, Thumbprint, NotBefore, NotAfter
 
 1. 需系统自带的 .NET Framework 4.x。保留同层的 `assets` 和 `apps.txt`，双击 `MacShell.exe`。不要从压缩包内直接运行。程序常驻时会隐藏系统任务栏，使用顶部菜单和 Dock 进行操作。
 2. 默认 Dock 包括访达、启动台、下载和回收站。已有实例会阻止重复启动。遇到双击无反应，请先检查托盘及任务管理器。
-3. 更新前从托盘选择“退出 MacShell（恢复原状）”。保留旧目录作回滚备份，解压到新目录。按需复制旧版的 `apps.txt`、`macshell_settings.txt`、`layout.txt`、`tray.txt` 和 `launch_*.txt`，不要用默认布局覆盖自己的设置。
-4. 下载包不会自动设置开机启动。若需要，可在 Win+R 输入 `shell:startup`，放入指向固定安装目录中程序的快捷方式。修改安装路径时同步更新快捷方式。
+3. 首次启动会自动备份原有桌面信息并把桌面软件快捷方式收纳到启动台（桌面文档、文件夹与文件快捷方式均保留）。若您通过 AI Agent 下载或协助部署，请妥善保留程序目录下的 `desktop_backup` 文件夹；后续若不适应，可在「控制中心 → 通用与维护 → 恢复桌面原状」、托盘菜单「恢复桌面原状」或退出时选择一并还原桌面原有内容。
+4. 更新前从托盘选择“退出 MacShell（恢复原状）”。保留旧目录作回滚备份，解压到新目录。按需复制旧版的 `apps.txt`、`macshell_settings.txt`、`layout.txt`、`tray.txt`、`launch_*.txt` 和 `desktop_backup` 目录，不要用默认布局覆盖自己的设置。
+5. 下载包不会自动设置开机启动。若需要，可在 Win+R 输入 `shell:startup`，放入指向固定安装目录中程序的快捷方式。修改安装路径时同步更新快捷方式。
 
 ## 4. 已知问题与处理
 

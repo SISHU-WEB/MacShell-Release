@@ -2,6 +2,13 @@
 
 All notable binary releases of **MacShell** are documented in this file.
 
+## [2.1.3] - 2026-12-15
+
+- Added automatic first-launch Desktop app tidying (`DesktopTidy`): moves software shortcuts (`.lnk`, `.appref-ms`, and game/app `.url` launchers) off the Desktop into Launchpad while leaving all user files, documents, folders, and folder/file shortcuts untouched on the Desktop.
+- Added lossless pre-tidy desktop backup in `desktop_backup\` (`original_desktop_snapshot.txt`, Explorer desktop icon layout registry snapshot `desktop_layout.dat`, and `manifest.txt` + original shortcut files).
+- Extended Launchpad scanning & Dock pinning to index stowed desktop apps (preserving command-line arguments, ClickOnce apps, and game/app `.url` launchers) with deduplication against Start Menu entries.
+- Added toggle and one-click **立即收纳桌面 / 恢复桌面原状 / 打开桌面备份** actions in Control Center (`通用与维护`), tray menu shortcuts, and an optional desktop-restore prompt when choosing **退出 MacShell（恢复原状）**.
+
 ## [2.1.2] - 2026-12-15
 
 - Replaced periodic PowerShell toast polling (`powershell.exe` every 4.5s) with in-process WinRT `UserNotificationListener` event subscription for zero child-process overhead and instant notification updates.
