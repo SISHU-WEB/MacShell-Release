@@ -4,7 +4,7 @@
 
 **在 Windows 11 上，用顶部菜单栏、Dock 和启动台管理应用与窗口。**
 
-[下载最新便携版 (v2.1.4)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.4/MacShell-v2.1.4-win-x64.zip) · [全部版本与校验文件 (含 v2.1.3 / v2.1.2 / v2.1.1 / v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases) · [中文操作手册](README_ZH.md) · [English](README_EN.md)
+[下载最新便携版 (v2.1.5)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.5/MacShell-v2.1.5-win-x64.zip) · [全部版本与校验文件 (含 v2.1.4 / v2.1.3 / v2.1.2 / v2.1.1 / v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases) · [中文操作手册](README_ZH.md) · [English](README_EN.md)
 
 </div>
 
@@ -14,8 +14,8 @@ MacShell 是一款适用于 Windows 11 x64 的免费桌面效率工具（仅分�
 
 ## 第一次运行
 
-1. 前往 [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases/latest) 下载 Windows 11 x64 便携包（当前最新 `v2.1.4`，历史版 `v2.1.3` / `v2.1.2` / `v2.1.1` / `v2.1.0` 同在 Releases 中）与 `SHA256SUMS.txt`。
-2. 按[下载与验签指南](docs/DOWNLOAD.md)核对文件。程序使用项目自签名证书，Windows 可能提示未知发布者。请勿将证书加入受信任根或关闭系统防护。后续发布修复版后，软件会发出顶部通知，可直接在 **控制中心 → 通用与维护 → 立即更新** 中在线更新。
+1. 前往 [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases/latest) 下载 Windows 11 x64 便携包（当前最新 `v2.1.5`，历史版 `v2.1.4` / `v2.1.3` / `v2.1.2` / `v2.1.1` / `v2.1.0` 同在 Releases 中）与 `SHA256SUMS.txt`。
+2. 按[下载与验签指南](docs/DOWNLOAD.md)核对文件。程序使用项目自签名证书，Windows 可能提示未知发布者。请勿将证书加入受信任根或关闭系统防护。后续发布修复版后（`v2.1.4+` 老版本已可自动收到通知），可直接在 **控制中心 → 通用与维护 → 立即更新** 中在线更新。
 3. **重要提醒（手动或使用 AI Agent 协助下载前必读）**：
    - 下载并首次启动 `MacShell.exe` 后，程序会自动将**桌面上的软件快捷方式**收纳到启动台，同时**完整保留桌面原有文件、文档与文件夹**供你自行整理。
    - **请务必保留原始桌面信息以便随时还原**：无论你是亲自下载还是通过 Agent 自动安装配置，建议先确认留存原始桌面记录。MacShell 首次整理前也会自动在程序目录 `desktop_backup\` 下生成原始桌面信息快照（`original_desktop_snapshot.txt`）、桌面图标布局备份（`desktop_layout.dat`）与快捷方式原件备份。如果之后不习惯，可随时在 **控制中心 → 通用与维护 → 恢复桌面原状**、托盘右键 **恢复桌面原状**，或选择 **退出 MacShell（恢复原状）** 一键还原原有桌面内容。

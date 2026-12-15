@@ -2,6 +2,10 @@
 
 All notable binary releases of **MacShell** are documented in this file.
 
+## [2.1.5] - 2026-12-15
+
+- Added official **MacShell application icon** (pure-white counter-clockwise 90° rotated-W emblem on a dark squircle tile for `MacShell.exe`, taskbar/Alt+Tab windows, and Windows system tray, plus transparent white PNG & SVG vector assets in `assets/`).
+
 ## [2.1.4] - 2026-12-15
 
 - Added built-in GitHub update notifications (`NoticeBar` + `NoticeCenter`) and one-click SHA-256-verified self-update inside Control Center (`控制中心 → 通用与维护 → 版本与在线更新`) against `SISHU-WEB/MacShell-Release`, preserving user `apps.txt`, `macshell_settings.txt`, `notices.txt`, and `desktop_backup\`.
