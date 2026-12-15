@@ -2,6 +2,13 @@
 
 All notable binary releases of **MacShell** are documented in this file.
 
+## [2.1.4] - 2026-12-15
+
+- Added built-in GitHub update notifications (`NoticeBar` + `NoticeCenter`) and one-click SHA-256-verified self-update inside Control Center (`控制中心 → 通用与维护 → 版本与在线更新`) against `SISHU-WEB/MacShell-Release`, preserving user `apps.txt`, `macshell_settings.txt`, `notices.txt`, and `desktop_backup\`.
+- Fixed tray exit for Electron and multi-process apps (such as WorkBuddy) by tracing the full descendant process tree, closing hidden message/notify windows, performing child-first termination, and filtering lingering UIA ghost buttons.
+- Fixed empty-tooltip tray icon matching (such as `SakuraCat` being misattributed to `WeChatAppEx`) by ranking native tray-host windows (`Electron_NotifyIconHostWindow`, `*TrayIcon*`) and explicit empty-tooltip `UID` registrations while deprioritizing child helpers of already-shown tray apps.
+- Improved Launchpad discovery to preserve non-UWP Win32 `shell:AppsFolder` shortcuts and Start Menu `.url` game launchers.
+
 ## [2.1.3] - 2026-12-15
 
 - Added automatic first-launch Desktop app tidying (`DesktopTidy`): moves software shortcuts (`.lnk`, `.appref-ms`, and game/app `.url` launchers) off the Desktop into Launchpad while leaving all user files, documents, folders, and folder/file shortcuts untouched on the Desktop.

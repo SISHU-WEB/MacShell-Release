@@ -1,6 +1,6 @@
 # MacShell for Windows 11
 
-[中文首页](README.md) · [Download Latest v2.1.3 (Windows x64)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.3/MacShell-v2.1.3-win-x64.zip) · [All Releases & Checksums (incl. v2.1.2 / v2.1.1 / v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases)
+[中文首页](README.md) · [Download Latest v2.1.4 (Windows x64)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.4/MacShell-v2.1.4-win-x64.zip) · [All Releases & Checksums (incl. v2.1.3 / v2.1.2 / v2.1.1 / v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases)
 
 MacShell adds a menu bar, a Dock and a searchable application launcher to Windows 11. It hides the taskbar while running. File Explorer continues to handle desktop and file context menus, including multi-selection, Shift actions and shell extensions.
 
@@ -10,7 +10,7 @@ This public repository distributes **compiled portable binary releases and user 
 
 ## Start and exit
 
-Download the portable ZIP (`v2.1.3` latest, or `v2.1.2` / `v2.1.1` / `v2.1.0`) and `SHA256SUMS.txt` from [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases). Check the SHA-256 hashes before running. The project uses a self-signed certificate, so Windows may report an unknown publisher. Do not install it as a trusted root or disable security protections.
+Download the portable ZIP (`v2.1.4` latest, or `v2.1.3` / `v2.1.2` / `v2.1.1` / `v2.1.0`) and `SHA256SUMS.txt` from [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases). Check the SHA-256 hashes before running. The project uses a self-signed certificate, so Windows may report an unknown publisher. Do not install it as a trusted root or disable security protections. Starting with `v2.1.4`, MacShell checks for new fixes automatically, shows a notification banner when an update arrives, and supports one-click SHA-256-verified self-updating inside **Control Center → 通用与维护**.
 
 > **Desktop Tidying & Backup Reminder (for manual or AI-Agent-assisted installs):** On first launch, MacShell automatically moves **software shortcuts** on your Desktop into Launchpad while **keeping your personal files, documents, and folders** on the Desktop. If you download or set up MacShell using an AI Agent (or manually), **preserve your original desktop info and keep the `desktop_backup\` folder**. MacShell automatically saves an original snapshot (`original_desktop_snapshot.txt`), Explorer icon layout (`desktop_layout.dat`), and moved shortcuts before tidying—you can restore everything in one click anytime from **Control Center → 通用与维护 → 恢复桌面原状**, the tray menu, or when exiting via **退出 MacShell（恢复原状）**.
 
@@ -90,7 +90,7 @@ Open **控制中心** from the four-square menu at the top left. This resizable 
 - **Menu bar** changes the height, visibility and order of status indicators.
 - **Control layout** swaps the media and network cards, reorders sliders and sections, hides optional rows and adjusts popup offsets.
 - **Dock and interaction** adjusts icon size and hover magnification. Choose 1.00× to disable magnification. The collapsed sidebar can reopen on hover.
-- **Maintenance** restores defaults, refreshes the background, reveals hidden apps or opens the configuration folder.
+- **Maintenance** checks for and installs GitHub updates (`立即更新`), restores defaults, refreshes the background, reveals hidden apps, tidies/restores desktop shortcuts, or opens the configuration folder.
 
 | Menu bar | Control layout |
 | --- | --- |
