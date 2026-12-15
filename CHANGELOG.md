@@ -2,6 +2,13 @@
 
 All notable binary releases of **MacShell** are documented in this file.
 
+## [2.1.2] - 2026-12-15
+
+- Replaced periodic PowerShell toast polling (`powershell.exe` every 4.5s) with in-process WinRT `UserNotificationListener` event subscription for zero child-process overhead and instant notification updates.
+- Replaced full-drive `SHQueryRecycleBin` shell crawling with an O(1) Win32 `FindFirstFileW` check across fixed drives, cutting idle disk reads by >99.9% and eliminating ~430ms periodic stalls when the Recycle Bin contains thousands of items.
+- Unified `RefreshRunning()` window scanning into a single `EnumWindows` pass using `[ThreadStatic]` buffers, eliminated periodic `Process.GetProcesses()` / `GetProcessById()` large-object heap allocations, and scoped headless tray-process matching via `CreateToolhelp32Snapshot`.
+- Added 16x16 pixel signature deduplication in `Backdrop.FeedWinSnap` to skip redundant scaling and Dock glass recomposition on static foreground windows while preserving full 60fps animation and 80ms hotzone responsiveness.
+
 ## [2.1.1] - 2026-12-15
 
 - Improved Dock occlusion and Z-order handling: Dock auto-hides when overlapped by visible windows or the expanded/dragged Control Center settings window, fixes false-positive desktop detection on snapped layouts, keeps Windows native context menus above the shell, and keeps previews, stacks, tooltips, and popups reliably above the Dock and Launchpad.

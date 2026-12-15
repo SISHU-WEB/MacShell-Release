@@ -4,7 +4,7 @@
 
 **在 Windows 11 上，用顶部菜单栏、Dock 和启动台管理应用与窗口。**
 
-[下载最新便携版 (v2.1.1)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.1/MacShell-v2.1.1-win-x64.zip) · [全部版本与校验文件 (含 v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases) · [中文操作手册](README_ZH.md) · [English](README_EN.md)
+[下载最新便携版 (v2.1.2)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.2/MacShell-v2.1.2-win-x64.zip) · [全部版本与校验文件 (含 v2.1.1 / v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases) · [中文操作手册](README_ZH.md) · [English](README_EN.md)
 
 </div>
 
@@ -14,7 +14,7 @@ MacShell 是一款适用于 Windows 11 x64 的免费桌面效率工具（仅分�
 
 ## 第一次运行
 
-1. 前往 [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases/latest) 下载 Windows 11 x64 便携包（当前最新 `v2.1.1`，历史版 `v2.1.0` 同在 Releases 中）与 `SHA256SUMS.txt`。
+1. 前往 [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases/latest) 下载 Windows 11 x64 便携包（当前最新 `v2.1.2`，历史版 `v2.1.1` / `v2.1.0` 同在 Releases 中）与 `SHA256SUMS.txt`。
 2. 按[下载与验签指南](docs/DOWNLOAD.md)核对文件。程序使用项目自签名证书，Windows 可能提示未知发布者。请勿将证书加入受信任根或关闭系统防护。
 3. 完整解压至可写目录，保留 `assets` 和 `apps.txt`，运行 `MacShell.exe`。默认 Dock 包含访达、启动台、下载和回收站。下图展示的是自定义布局。
 4. 退出时点左上角四格图标，选择 **退出 MacShell**。也可在托盘菜单里选择 **退出 MacShell（恢复原状）**。

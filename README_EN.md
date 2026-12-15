@@ -1,6 +1,6 @@
 # MacShell for Windows 11
 
-[中文首页](README.md) · [Download Latest v2.1.1 (Windows x64)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.1/MacShell-v2.1.1-win-x64.zip) · [All Releases & Checksums (incl. v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases)
+[中文首页](README.md) · [Download Latest v2.1.2 (Windows x64)](https://github.com/SISHU-WEB/MacShell-Release/releases/download/v2.1.2/MacShell-v2.1.2-win-x64.zip) · [All Releases & Checksums (incl. v2.1.1 / v2.1.0)](https://github.com/SISHU-WEB/MacShell-Release/releases)
 
 MacShell adds a menu bar, a Dock and a searchable application launcher to Windows 11. It hides the taskbar while running. File Explorer continues to handle desktop and file context menus, including multi-selection, Shift actions and shell extensions.
 
@@ -10,7 +10,7 @@ This public repository distributes **compiled portable binary releases and user 
 
 ## Start and exit
 
-Download the portable ZIP (`v2.1.1` latest, or `v2.1.0`) and `SHA256SUMS.txt` from [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases). Check the SHA-256 hashes before running. The project uses a self-signed certificate, so Windows may report an unknown publisher. Do not install it as a trusted root or disable security protections.
+Download the portable ZIP (`v2.1.2` latest, or `v2.1.1` / `v2.1.0`) and `SHA256SUMS.txt` from [Releases](https://github.com/SISHU-WEB/MacShell-Release/releases). Check the SHA-256 hashes before running. The project uses a self-signed certificate, so Windows may report an unknown publisher. Do not install it as a trusted root or disable security protections.
 
 Extract the entire folder to a writable location. Keep `assets` and `apps.txt` alongside `MacShell.exe` and run the executable. The default layout contains Finder, Launchpad, Downloads and Recycle Bin. The screenshots show a customized layout and the Chinese interface. Network, media and notification examples use sample data.
 
