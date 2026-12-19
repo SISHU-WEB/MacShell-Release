@@ -6,11 +6,11 @@
 
 ## 1. 选择下载文件
 
-进入 [SISHU-WEB/MacShell-Release 的 Releases 页面](https://github.com/SISHU-WEB/MacShell-Release/releases)（最新版本为 [v2.1.5](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.5)，历史归档含 [v2.1.4](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.4) / [v2.1.3](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.3) / [v2.1.2](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.2) / [v2.1.1](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.1) / [v2.1.0](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.0)）。
+进入 [SISHU-WEB/MacShell-Release 的 Releases 页面](https://github.com/SISHU-WEB/MacShell-Release/releases)（最新版本为 [v2.1.6](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.6)，历史归档含 [v2.1.5](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.5) / [v2.1.4](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.4) / [v2.1.3](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.3) / [v2.1.2](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.2) / [v2.1.1](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.1) / [v2.1.0](https://github.com/SISHU-WEB/MacShell-Release/releases/tag/v2.1.0)）。
 
 | 文件 | 用途 |
 | --- | --- |
-| `MacShell-v2.1.5-win-x64.zip`（或历史版本对应 ZIP） | 含已签名程序、素材、通用 Dock 配置、公钥证书及文档，普通用户下载此项 |
+| `MacShell-v2.1.6-win-x64.zip`（或历史版本对应 ZIP） | 含已签名程序、素材、通用 Dock 配置、公钥证书及文档，普通用户下载此项 |
 | `SHA256SUMS.txt` | 校验 ZIP、公钥证书及解压后的程序 |
 | `MacShell.cer` | DER 格式的公开签名证书，供核对发布密钥 |
 
@@ -21,7 +21,7 @@
 在下载文件夹打开 PowerShell，先核对 ZIP 的 SHA-256 与发布页及 `SHA256SUMS.txt` 是否一致。
 
 ```powershell
-Get-FileHash .\MacShell-v2.1.5-win-x64.zip -Algorithm SHA256
+Get-FileHash .\MacShell-v2.1.6-win-x64.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

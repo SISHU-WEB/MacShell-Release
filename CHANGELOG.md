@@ -2,6 +2,13 @@
 
 All notable binary releases of **MacShell** are documented in this file.
 
+## [2.1.6] - 2026-12-19
+
+- **Rounded iPhone-Style Typography**: Embedded subsetted SIL OFL 1.1 `M PLUS Rounded 1c` (`400`/`500`/`700`) Latin & numeric glyphs with baseline-aligned CJK rendering across the Menu Bar, Dock tooltips, Launchpad, Control Center, Settings Center, Mission Control, Tray popover, Notifications, and Shell Menus.
+- **High-DPI Alignment & UI Polish**: Fixed 150% DPI vertical text/hover misalignment, centered Control Center / Settings Center sidebar rows & `[|]` collapse glyph, added crisp `×`/`−`/`+` traffic light symbols with hover-scaled hitboxes, centered vector arrows in layout pills, and unified clean vector `×` close buttons with aligned hitboxes.
+- **Thicker Notification Cards**: Expanded the top notification banner (`580×136`) and Notification Center (`680px` wide, `102px` tall cards with 2-line body wrapping and stronger contrast).
+- **Snappier Dock Auto-Hide**: Reduced post-leave Dock retract wait (~240ms) and collapse animation duration (`190ms`), clearing hover states immediately when the pointer exits quickly.
+
 ## [2.1.5] - 2026-12-15
 
 - Added official **MacShell application icon** (pure-white counter-clockwise 90° rotated-W emblem on a dark squircle tile for `MacShell.exe`, taskbar/Alt+Tab windows, and Windows system tray, plus transparent white PNG & SVG vector assets in `assets/`).
