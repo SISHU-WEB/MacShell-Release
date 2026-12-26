@@ -1,44 +1,66 @@
 # Changelog
 
-All notable binary releases of **MacShell** are documented in this file.
+All notable changes to **MacShell** are documented in this file.
+
+## [2.1.7] - 2026-12-26
+
+### Added & Changed
+- **Stage Manager (`src/StageManager.cs`, `tools/build.ps1`)**:
+  - Added Stage Manager sidebar strip with DirectComposition window previews, cached caption/empty-state rendering, 2-pass ambient+cool shadows, and automatic preferred Chinese app naming (e.g., `douyin` → `抖音`).
+- **Centered Liquid-Glass Notification Pill (`src/MacShell.cs`, `src/Toast.cs`)**:
+  - Added a centered **「通知」** liquid-glass capsule in the top Menu Bar to toggle Notification Center (and pull-down), replacing the invisible `CENTER_HALF` hitbox and disabling left-click notification trigger on the right-side clock time.
+- **Uniform Bold Rounded Typography (`src/MacShell.cs`, `src/SettingsCenter.cs`, `src/ShellMenu.cs`, `src/Toast.cs`, `src/StageManager.cs`)**:
+  - Unified UI typography to `Noto Sans SC Bold (700)` + `MPlusRound700` across Menu Bar, Control Center, Settings Center, Launchpad, Stage Manager, Toast/Notice Center, Tray, Calendar, and Shell Menus; added `PairInfo` and bounded `measureCache` in `Dinggao` to cut per-frame GDI+ overhead.
+- **Component Alignment & Spacing (`src/MacShell.cs`, `src/SettingsCenter.cs`, `src/Toast.cs`)**:
+  - Unified Control Center subpages to `SUB_M=16 / SUB_W=432 / SUB_TOP=96 / SUB_ROW_H=52 / SUB_ROW_STEP=60 / SUB_FOOT_H=40`, aligned `MenuPopup` separator height (`8px`) and concentric hover pill radius with `ShellMenu`, aligned Calendar and Notification Center spacing, and cached Launchpad empty-state fonts.
+
+### Removed & Optimized
+- **Code Cleanup & Redundant Refresh Removal (`src/Mission.cs`, `src/MacShell.cs`, `src/Launchpad.cs`, `src/ShellMenu.cs`, `src/Tray.cs`)**:
+  - Removed `MissionForm`, Virtual Desktops bar/menus, duplicate tray view, `PowerPop`, dead legacy Control Center grid code, duplicate P/Invokes/`RoundRect`, and unused helpers (`-2,500+` compiled lines).
+  - Eliminated duplicate `WM_DISPLAYCHANGE` relayouts, shared `75ms` visible-window & full/max window snapshots between Menu Bar and Dock, throttled redundant topmost/live-glass/screen polling, and skipped unchanged `Tray.SaveSnap` copies.
+- **Pending Module Updates**:
+  - Includes DesktopTidy incremental shortcut sync, Launchpad, Toast, Tray, and Updater refinements.
 
 ## [2.1.6] - 2026-12-19
 
-- **Rounded iPhone-Style Typography**: Embedded subsetted SIL OFL 1.1 `M PLUS Rounded 1c` (`400`/`500`/`700`) Latin & numeric glyphs with baseline-aligned CJK rendering across the Menu Bar, Dock tooltips, Launchpad, Control Center, Settings Center, Mission Control, Tray popover, Notifications, and Shell Menus.
-- **High-DPI Alignment & UI Polish**: Fixed 150% DPI vertical text/hover misalignment, centered Control Center / Settings Center sidebar rows & `[|]` collapse glyph, added crisp `×`/`−`/`+` traffic light symbols with hover-scaled hitboxes, centered vector arrows in layout pills, and unified clean vector `×` close buttons with aligned hitboxes.
-- **Thicker Notification Cards**: Expanded the top notification banner (`580×136`) and Notification Center (`680px` wide, `102px` tall cards with 2-line body wrapping and stronger contrast).
-- **Snappier Dock Auto-Hide**: Reduced post-leave Dock retract wait (~240ms) and collapse animation duration (`190ms`), clearing hover states immediately when the pointer exits quickly.
+### Added & Changed
+- **Rounded iPhone-Style Typography (`src/MacShell.cs`, `assets/fonts/`, `tools/build.ps1`)**:
+  - Embedded SIL OFL 1.1 subsetted `M PLUS Rounded 1c` (`400`/`500`/`700`) font resources and implemented baseline-aligned mixed Latin/digit + CJK rendering (`Dinggao.Label` & `Dinggao.Measure`) across Menu Bar, Control Center, Settings Center, Launchpad, Mission Control, Toast/Notice Center, Tray, and Shell Menus.
+- **Snappier Dock Auto-Hide (`src/MacShell.cs`)**:
+  - Shortened post-leave Dock hold buffer (`need`: `22` → `3` ticks / ~240ms) and collapse animation duration (`380ms` → `190ms`), clearing `hoverIndex` and tooltips immediately when the cursor exits rapidly.
+- **Expanded Notification Cards (`src/Toast.cs`)**:
+  - Widened & thickened `NoticeBar` (`580×136`) and `NoticeCenter` (`W=680`, `102px` tall cards with 2-line body wrapping and stronger dark-glass contrast backing).
+
+### Fixed
+- **150% DPI Text & Hover Alignment (`src/MacShell.cs`, `src/SettingsCenter.cs`, `src/ShellMenu.cs`, `src/Tray.cs`)**:
+  - Fixed `Dinggao.FontPx` to convert `Point` fonts using live `g.DpiY / 72f` instead of hardcoded `96f`, fixing vertical text and hover pill misalignment on scaled displays (`144 DPI`), plus optical CJK/Latin centering and compact multi-line stride.
+- **Settings Center, Traffic Lights & Close Buttons (`src/SettingsCenter.cs`, `src/Toast.cs`, `src/Launchpad.cs`, `src/Mission.cs`)**:
+  - Aligned sidebar rows, centered `[|]` sidebar toggle icon, added centered vector arrows in layout pills, rendered crisp dark `×`/`−`/`+` symbols with hover-scaled `TrafficRect` hitboxes, unified vector `GfxUtil.DrawCloseX`, and aligned close-button hitboxes in `NoticeBar` & `NoticeCenter`.
+- **NowPlaying Icon Reset (`src/NowPlaying.cs`)**:
+  - Exposed `IconKey` and updated `SetAppIcon` cleanly even when no app icon is resolved.
 
 ## [2.1.5] - 2026-12-15
 
-- Added official **MacShell application icon** (pure-white counter-clockwise 90° rotated-W emblem on a dark squircle tile for `MacShell.exe`, taskbar/Alt+Tab windows, and Windows system tray, plus transparent white PNG & SVG vector assets in `assets/`).
+### Added & Changed
+- **Custom MacShell App Icon (`assets/macshell.ico`, `macshell.png`, `macshell_white.png`, `macshell.svg`)**:
+  - Designed a minimal dark squircle + pure-white counter-clockwise 90° rotated-W icon (`16..128` 32bpp BMP-DIB + `256` PNG ICO + transparent pure-white PNG/SVG variants).
+  - Embedded `/win32icon:assets\macshell.ico` in `tools/build.ps1` and wired `Native.AppIcon()` to `GlassForm` and `NotifyIcon` (`tray.Icon`) while preserving the menu bar's top-left Windows emblem.
 
 ## [2.1.4] - 2026-12-15
 
-- Added built-in GitHub update notifications (`NoticeBar` + `NoticeCenter`) and one-click SHA-256-verified self-update inside Control Center (`控制中心 → 通用与维护 → 版本与在线更新`) against `SISHU-WEB/MacShell-Release`, preserving user `apps.txt`, `macshell_settings.txt`, `notices.txt`, and `desktop_backup\`.
-- Fixed tray exit for Electron and multi-process apps (such as WorkBuddy) by tracing the full descendant process tree, closing hidden message/notify windows, performing child-first termination, and filtering lingering UIA ghost buttons.
-- Fixed empty-tooltip tray icon matching (such as `SakuraCat` being misattributed to `WeChatAppEx`) by ranking native tray-host windows (`Electron_NotifyIconHostWindow`, `*TrayIcon*`) and explicit empty-tooltip `UID` registrations while deprioritizing child helpers of already-shown tray apps.
-- Improved Launchpad discovery to preserve non-UWP Win32 `shell:AppsFolder` shortcuts and Start Menu `.url` game launchers.
+### Added
+- **In-App GitHub Update Notifier & Self-Updater (`src/Updater.cs`)**:
+  - Background check at startup and every 6 hours against `SISHU-WEB/MacShell-Release` (TLS 1.2 + Web redirect fallback if REST API rate-limits).
+  - Pops `NoticeBar` toast & logs to `NoticeCenter` when a new release is available; clicking jumps directly to **控制中心 → 通用与维护** with an unread sidebar dot indicator.
+  - One-click **「立即更新」** in **控制中心 → 通用与维护** downloads the release archive, strictly verifies SHA-256 checksums for both ZIP and extracted `MacShell.exe`, swaps binaries with rollback protection, preserves `apps.txt` / settings / `notices.txt` / `desktop_backup/`, and restarts automatically.
 
-## [2.1.3] - 2026-12-15
-
-- Added automatic first-launch Desktop app tidying (`DesktopTidy`): moves software shortcuts (`.lnk`, `.appref-ms`, and game/app `.url` launchers) off the Desktop into Launchpad while leaving all user files, documents, folders, and folder/file shortcuts untouched on the Desktop.
-- Added lossless pre-tidy desktop backup in `desktop_backup\` (`original_desktop_snapshot.txt`, Explorer desktop icon layout registry snapshot `desktop_layout.dat`, and `manifest.txt` + original shortcut files).
-- Extended Launchpad scanning & Dock pinning to index stowed desktop apps (preserving command-line arguments, ClickOnce apps, and game/app `.url` launchers) with deduplication against Start Menu entries.
-- Added toggle and one-click **立即收纳桌面 / 恢复桌面原状 / 打开桌面备份** actions in Control Center (`通用与维护`), tray menu shortcuts, and an optional desktop-restore prompt when choosing **退出 MacShell（恢复原状）**.
-
-## [2.1.2] - 2026-12-15
-
-- Replaced periodic PowerShell toast polling (`powershell.exe` every 4.5s) with in-process WinRT `UserNotificationListener` event subscription for zero child-process overhead and instant notification updates.
-- Replaced full-drive `SHQueryRecycleBin` shell crawling with an O(1) Win32 `FindFirstFileW` check across fixed drives, cutting idle disk reads by >99.9% and eliminating ~430ms periodic stalls when the Recycle Bin contains thousands of items.
-- Unified `RefreshRunning()` window scanning into a single `EnumWindows` pass using `[ThreadStatic]` buffers, eliminated periodic `Process.GetProcesses()` / `GetProcessById()` large-object heap allocations, and scoped headless tray-process matching via `CreateToolhelp32Snapshot`.
-- Added 16x16 pixel signature deduplication in `Backdrop.FeedWinSnap` to skip redundant scaling and Dock glass recomposition on static foreground windows while preserving full 60fps animation and 80ms hotzone responsiveness.
-
-## [2.1.1] - 2026-12-15
-
-- Improved Dock occlusion and Z-order handling: Dock auto-hides when overlapped by visible windows or the expanded/dragged Control Center settings window, fixes false-positive desktop detection on snapped layouts, keeps Windows native context menus above the shell, and keeps previews, stacks, tooltips, and popups reliably above the Dock and Launchpad.
-- Reduced UI latency across Settings Center sliders and window dragging via debounced disk saves and batched live updates.
-- Moved Tray UIA3/process polling, audio output switching, accessibility state probing, and detached app launching off the UI thread, and removed blocking sleeps from Dock and Mission Control focus switching.
+### Fixed
+- **Tray Multi-Process Exit (`src/Tray.cs`, `src/MacShell.cs`)**:
+  - Replaced single-name `Process.GetProcessesByName` with full process-tree collection (`Native.CollectAppProcessTree`) + hidden-window `WM_CLOSE` + child-first cleanup and stale UIA filtering, fixing Electron / multi-process tray apps (such as WorkBuddy) failing to exit cleanly.
+- **Tray Empty-Tooltip App Matching (`src/Tray.cs`, `src/MacShell.cs`)**:
+  - Prioritized apps that own live Win32 `NotifyIcon` / `TrayIcon` host windows and explicit `InitialTooltip=""` + `UID` entries while deprioritizing child helpers of already-shown tray apps, preventing `WeChatAppEx` from hijacking `SakuraCat`'s empty-tooltip tray button.
+- **Launchpad Discovery (`src/Launchpad.cs`, `src/MacShell.cs`)**:
+  - Preserved non-UWP Win32 `shell:AppsFolder` entries and Start Menu `.url` game shortcuts alongside installed desktop apps.
 
 ## [2.1.0] - 2026-12-15
 
@@ -46,19 +68,26 @@ All notable binary releases of **MacShell** are documented in this file.
 - Added an opaque settings window with an isolated glass preview and moved recycle bin polling off the UI thread.
 - Replaced WGC with background window sampling and D3D11 vertical refraction with CPU fallback.
 - Updated Dock and Launchpad, media integration and the Finder and Launchpad icons.
-- Added a portable Windows x64 package, default Dock layout, self-signed executable and checksums.
+- Added a portable Windows x64 package, default Dock layout, self-signed executable, checksums and recovery instructions.
 
 ## [2.0.0] - 2026-12-08
 
 ### Added
-- **Liquid Glass Engine**: Direct3D 11 shader refraction with CPU fallback, RGB chromatic dispersion, and Fresnel rim lighting.
-- **macOS 26 Tahoe Floating Control Center**: Frameless independent Liquid Glass islands (Wi-Fi, Bluetooth, Mobile Hotspot, Now Playing media card, Focus / DND, Night Shift eye-care, MicGuard, Brightness & Sound sliders, Dark/Light mode, Airplane mode, Power Saver / Battery, Settings, and More Controls).
-- **Pre-baked Island Surface Cache & Warmup**: Fast popup opening and real-time bidirectional volume/brightness sync.
+- **60fps GPU Liquid Glass Engine (`src/GpuCapture.cs`)**: Pure .NET 4.x Direct3D 11 + WinRT `Windows.Graphics.Capture` pipeline feeding a precomputed `LensMap` SDF refraction, RGB chromatic dispersion, and Fresnel rim renderer.
+- **macOS 26 Tahoe Floating Control Center**:
+  - Frameless independent Liquid Glass islands (Wi-Fi, Bluetooth, Mobile Hotspot, Now Playing media card, Focus / DND, Night Shift eye-care, MicGuard, Brightness & Sound sliders, Dark/Light mode toggle, Airplane mode, Power Saver / Battery, Settings, and More Controls drawer).
+  - Pre-baked island surface cache (`ccIslandCache`) cutting frame render time from ~60ms to `< 2ms`.
+  - Background startup state prewarming (`WarmupStateAsync`) for instant 0ms active indicators on open.
+  - Real-time bidirectional sync with hardware brightness and CoreAudio volume hotkeys.
+- **One-Click Build Script (`tools/build.ps1`)**: Compiles all 8 source files with WinRT metadata at `/warn:4` with zero warnings and restarts cleanly.
+- **Zero-Delay Boot Autostart (`tools/setup-autostart.ps1`)**: High-priority logon scheduled task setup.
 
 ### Changed
-- **Borderless Top Menu Bar**: Translucent typography with Windows menu power/tool actions.
-- **Icon & Motion Polish**: Optical bounding-box trimming, squircle framing, and damped harmonic spring physics across Control Center, Launchpad, and Dock.
+- **Borderless Top Menu Bar**: Removed the opaque/glass top bar strip in favor of floating translucent typography; moved power actions (Sleep / Restart / Shut Down / Lock) to the top-left Windows menu; kept the bar visible over non-maximized windows.
+- **Icon Polish**: Added optical bounding-box trimming, 22.37% squircle framing for square tiles, and macOS SF Symbols-inspired vector geometry across Control Center.
+- **Dock & Launchpad Physics**: Upgraded Dock magnification and Launchpad entrance to damped harmonic spring physics (`MacSpec.SpringStep`) and fixed drag-to-dock spring-loading.
 
 ### Fixed
-- Eliminated Control Center mouse-hook freeze risk in favor of hook-free click-away, foreground-change, and `Esc` dismissal.
-- Fixed UWP icon alpha rendering in Launchpad and lowered idle memory usage via reusable capture surfaces.
+- Eliminated `WH_MOUSE_LL` mouse-hook freeze risk in `ControlCenter` by replacing it with zero-hook click-away, foreground-change, and `Esc` dismissal.
+- Fixed black-box UWP icon alpha rendering in Launchpad via `HBitmapToArgb`.
+- Reduced peak RAM and LOH GC churn via persistent `CreateDIBSection` surfaces and reusable capture buffers (~58 MB steady-state).
