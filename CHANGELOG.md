@@ -2,6 +2,33 @@
 
 All notable changes to **MacShell** are documented in this file.
 
+## [2.2.0] - 2026-12-30
+
+### Added (Major Update)
+- **AI Quota Monitor Plugin (`src/AgentQuotaCore.cs`, `src/AgentQuota.cs`, `src/AgentQuotaStandalone.cs`, `tools/build-agentquota.ps1`)**:
+  - Real-time multi-provider AI quota & usage monitoring integrated directly into the Menu Bar (with optional standalone `AgentQuota.exe` build).
+  - Supports **Antigravity**, **Codex** (`5h` + weekly percentages), **WorkBuddy**, **DeepSeek**, **TRAE CN**, **Cursor**, **Gemini** (Cookie RPC), and **Doubao** (Cookie API); DPAPI-encrypted local credential storage with Per-Monitor DPI-aware secrets dialog.
+  - Three compact 1:1 native Dock Liquid Glass views (`圆环` / `实时` / `统计`), draining remaining-quota blue outer ring + coral-red inner weekly ring, reversed pace mark, real local app icons, click-to-pin directly onto the Menu Bar (borderless icon + dual mini-ring + tabular monospace readout, red text when quota reaches `0`).
+- **Real-Time Network Speed Monitor & Flow Popup (`src/NetSpeed.cs`, `src/NetSpeedPop.cs`)**:
+  - Always-on dual-row Menu Bar upload/download readout (`↑` / `↓` crisp vector arrows, right-aligned tabular monospace, zero jitter, `KB/s·MB/s ↔ Kbps·Mbps` toggle, smart zero-double-counting across physical NIC vs VPN/TUN adapters like `Meta Tunnel`).
+  - Click to open the 1:1 Dock Liquid Glass detail popup with hero rate cards, 60-second dual-line waveform chart, **TUN/VPN proxy vs direct traffic split + ratio bar**, **live SMTC media/video playback status (`NowPlaying`)**, unprivileged `GetExtendedTcpTable` **Top 4 active networked apps** with category & proxy routing pills, link speed, local IP, session totals, peaks, reset, Task Manager shortcut, and hide option.
+- **Desktop Spaces / Right-Edge File Shelves (`src/DesktopShelves.cs`)**:
+  - Dockable right-edge file spaces (`Ctrl+Alt+S`) with folder binding, drag-and-drop import/pull-out, grid/list view, sorting, wheel/middle-button smooth panning, free resize, and native Windows Explorer right-click `IContextMenu`.
+  - **Window proximity auto-retract & right-edge hover pop-out**: uses `DWMWA_EXTENDED_FRAME_BOUNDS` to detect approaching/overlapping external windows (including maximized windows, while keeping true borderless fullscreen games/videos and screen captures hard-hidden) and snaps cleanly off-edge; pushing the mouse against the right edge pops the rail back out with live backdrop refraction.
+
+### Changed & Improved
+- **Menu Bar Zone Grouping & Dividers (`src/MacShell.cs`, `src/SettingsCenter.cs`)**:
+  - Added dynamic `1px` vertical zone dividers (`BarZoneOf` / `DrawBarDivider`) cleanly separating `实时网速`, `AI 用量` (keeping `[✦]` grouped with pinned agents), `系统托盘图标`, and `电量/日期/时间`, configurable in Settings Center (`BarRightOrder` / `BarShow.*`).
+- **Exact Control Center Hit Testing (`src/MacShell.cs`)**:
+  - Tightened left-click Control Center activation to `slotRect[0].Contains(...)` matching the hover capsule 1:1 (blank areas, dividers, Wi-Fi, and battery no longer mis-trigger Control Center), and corrected Menu Bar right-click status menu mappings.
+- **Tray Hover App Name & Multi-App Quit Workflow (`src/Tray.cs`)**:
+  - Moved hovered app names out of the Menu Bar into a high-contrast bottom capsule directly beneath the tray icon grid (`共 N 个程序` when idle), preventing overlap with Menu Bar plugins.
+  - Keeping Tray popup open after right-click **「退出 XXX」** with optimistic immediate icon removal and `ShouldClickAwayAt` / `lastExitTick` guards, allowing multiple background apps to be closed in sequence.
+- **Stage Manager, Launchpad & Liquid Glass Polish (`src/StageManager.cs`, `src/Launchpad.cs`, `src/Mission.cs`, `src/DockGlass.hlsl`, `src/Toast.cs`)**:
+  - Added Stage Manager `NotifyActivating` coordination, close button overlay with hover/press feedback, and smoother spring transitions; refined Launchpad pin sync sharing `DockForm` helpers; updated `DockGlass.hlsl` to zero-displacement 9-tap acrylic blur to eliminate edge chromatic ghosting; unified `BadgeRed = Dinggao.Red` in `Toast.cs`.
+- **UI Layout Discipline (`AGENTS.md`)**:
+  - Documented mandatory zero-overlap, Per-Monitor DPI Aware V2 (`GetDpiForWindow` + `GraphicsUnit.Pixel`), and live screenshot verification rules.
+
 ## [2.1.7] - 2026-12-26
 
 ### Added & Changed
